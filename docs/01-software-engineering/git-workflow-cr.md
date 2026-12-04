@@ -76,4 +76,4 @@ git push -u origin feat/hybrid-search
 - [ ] 主分支（`main`）是否开启了“禁止直接 Push + 至少 1 人 Approve + CI 通过才可合并”的保护规则？
 - [ ] 是否启用了 Git pre-commit 或工具清理 Notebook Cell 输出（如 `nbstripout`），避免无意义 Diff 刷屏？
 - [ ] 团队成员是否都清楚线上回滚优先使用 `git revert` 而不是强推回退历史？
-- [ ] 提交 PR 前作者是否先自己过一遍 Diff（参考 [Code Review 检查清单](../../templates/pr-review-checklist.md)）？
+- [ ] 提交 PR 前作者是否先通读一遍自己的完整 Diff，确保无遗漏调试代码或敏感文件？

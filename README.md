@@ -2,7 +2,7 @@
 
 面向算法、机器学习与 AI 工程师的**现代生产工程手册**。
 
-覆盖从 Notebook 原型到生产系统的核心工程基础：软件工程规范、后端开发与高可用、现代大数据与湖仓、Linux/Docker/Kubernetes 部署、可观测性与 MLOps/LLMOps，以及工程协同模板。聚焦 2026 年主流生产实践，按主题拆分为独立短文，适合按需查阅或系统阅读。
+覆盖从 Notebook 原型到生产系统的核心工程基础：软件工程规范、后端开发与高可用、现代大数据与湖仓、Linux/Docker/Kubernetes 部署、可观测性与 MLOps/LLMOps，以及工程协作实践。聚焦 2026 年主流生产实践，按主题拆分为独立短文，适合按需查阅或系统阅读。
 
 ```mermaid
 flowchart LR
@@ -59,12 +59,6 @@ flowchart LR
 - [技术方案文档（RFC / Design Doc）写作指南](docs/06-engineering-mindset/rfc-design-doc.md)
 - [线上故障止血与无指责复盘（Postmortem）](docs/06-engineering-mindset/incident-postmortem.md)
 - [跨团队协作：与后端、数仓、Infra 的契约对齐](docs/06-engineering-mindset/cross-team-collab.md)
-
-### 工程模板（Templates）
-- [技术方案模板（RFC Template）](templates/rfc-template.md)
-- [线上故障复盘模板（Postmortem Template）](templates/postmortem-template.md)
-- [Code Review 检查清单](templates/pr-review-checklist.md)
-- [服务与模型上线前检查清单](templates/prod-launch-checklist.md)
 
 ## 延伸参考
 
