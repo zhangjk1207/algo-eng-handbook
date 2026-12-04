@@ -44,7 +44,7 @@ flowchart LR
 3. **KV Cache 可用显存** = `单卡总显存（如 80GB） - 权重 - 开销`。
 4. **单条长请求的 KV Cache 体积**（取决于层数、KV Head 数与是否开启 GQA，典型 7B–8B GQA 模型大约每 1k Tokens 占 ~0.06–0.15 GB，无 GQA 的老模型则高达 ~0.5 GB/1k）。拿剩余显存除以单请求所需 KV Cache，就能算出**这台机器到底能同时扛住多少并发上下文**！
 
-### 2. 推理引擎选型速查（2026 主流）
+### 2. 主流推理引擎选型速查
 
 - **传统树模型（XGBoost / LightGBM）**：直接转 **ONNX** 或用 `treelite`，单核毫秒级，根本不需要 GPU。
 - **中小深度学习模型（CV / Bert / Embedding / Reranker）**：优先导出 **ONNX Runtime（GPU）** 或 **TensorRT**，配合 **Triton Inference Server** 开启动态 Batching（通常设置 `max_queue_delay_microseconds: 5000`）。

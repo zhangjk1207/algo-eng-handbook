@@ -1,16 +1,16 @@
-# 2026 算法工程技术雷达
+# 现代算法工程技术雷达
 
 ## 常见问题与误区
 
-1. **拿着十年前的教材学过时栈**：网上很多老牌教程还在大篇幅教 MapReduce Java 手写 WordCount、Flume + HBase 搭架构、用 `pip freeze` 导出几百行带本地路径的依赖，学完发现生产环境根本不用。
-2. **盲目追新、过度设计**：团队总共 3 个人、QPS 只有 20，却非要照着大厂架构上 Kafka + Flink + 微服务网格 + 分布式特征库，结果运维成本直接吞噬研发精力。
-3. **用旧惯性硬套新场景**：比如在大模型推理服务里用传统单线程同步 WSGI、在几十 GB 单机表上硬开几百核 Spark 集群（起调度比计算还慢）。
+1. **拿着十年前的教材学过时栈**：不少老牌教程仍在重点讲解 MapReduce Java 手写 WordCount、Flume + HBase 搭架构、用 `pip freeze` 导出带本地路径的依赖，学完后发现与现代生产环境严重脱节。
+2. **盲目追新、过度设计**：小规模团队、QPS 只有 20，却照搬超大规模架构上 Kafka + Flink + 微服务网格 + 分布式特征库，运维成本直接吞噬研发精力。
+3. **用旧惯性硬套新场景**：在大模型推理服务里沿用传统同步 WSGI，或在几十 GB 单机表上强行启动重型分布式集群（调度开销比计算本身还大）。
 
 ---
 
 ## 核心原理与心智模型
 
-技术选型的核心原则是 **“在当前数据量与并发规模下，选择维护成本最低且不锁死未来演进路径的现代标准件”**。下面把 2026 年算法工程相关技术分为三圈：
+技术选型的核心原则是 **“在当前数据量与并发规模下，选择维护成本最低且不锁死未来演进路径的现代标准件”**。下面把算法工程相关技术分为三圈：
 
 ```mermaid
 flowchart LR
@@ -22,9 +22,9 @@ flowchart LR
 
 ## 生产最佳实践与示例
 
-### 1. 2026 算法工程技术雷达总览表
+### 1. 现代算法工程技术雷达总览表
 
-| 领域 | 重点掌握（2026 主力推荐） | 理解原理即可（按需/协作使用） | 尽量别再死磕（过时或低 ROI） |
+| 领域 | 重点掌握（主力推荐） | 理解原理即可（按需/协作使用） | 尽量别再死磕（过时或低 ROI） |
 |---|---|---|---|
 | **Python 环境与代码质量** | `uv`、`pyproject.toml`、`ruff`、`pydantic`、`pytest` | `poetry`、`mypy`/`pyright` | 手工 `pip install` 无锁文件、`flake8+black+isort` 多工具拼装 |
 | **Web 服务与并发** | `FastAPI`（ASGI）、`Uvicorn`/`Gunicorn`、REST + SSE、异步 `httpx` | `gRPC`、WebSocket | 生产直接跑 Flask 内置开发服务器、`requests` 混用进 `async` |
@@ -36,7 +36,7 @@ flowchart LR
 | **容器与交付** | 多阶段 `Dockerfile`、`docker compose`、GitHub Actions / GitLab CI | `Kubernetes` 核心对象与 `kubectl` 排障、Helm | 直接登录线上宿主机改代码、手工装系统依赖 |
 | **模型与 LLM 推理** | `ONNX Runtime`/`TensorRT`；大模型服务（`vLLM` / `SGLang`）、OpenTelemetry 观测 | 量化（AWQ/GPTQ/FP8）、分布式推理（TP/PP） | 用原生 PyTorch `model.generate()` 逐条同步对外提供高并发服务 |
 
-### 2. 三个最立竿见影的“2026 工具替换”示范
+### 2. 三个立竿见影的现代工具替换示范
 
 ```bash
 # 1) 环境管理：用 uv 替代慢且易冲突的传统 pip + venv
@@ -53,10 +53,10 @@ uv run ruff check . && uv run ruff format --check .
 
 ### 3. 技术选型自检三连问
 
-在团队引入任何新组件之前，先花 5 分钟回答：
-1. **规模匹配吗？**：单机 DuckDB/Polars 10 秒能算完的任务，绝不为了“显得大数据”去起 Spark 集群。
-2. **有人兜底吗？**：引入一个新中间件（比如自建 Kafka 或 Milvus 集群）后，半夜两点挂了谁来修？如果没人能修，优先用云托管版或复用团队已有的 PostgreSQL/Redis。
-3. **契约清晰吗？**：组件之间是不是通过标准协议（Parquet、REST/OpenAPI、Arrow、OpenTelemetry）解耦，换掉其中一层会不会牵一发而动全身？
+引入任何新组件之前，先花 5 分钟回答：
+1. **规模匹配吗？**：单机 DuckDB/Polars 10 秒能算完的任务，不必为了“大数据”去起分布式集群。
+2. **有人兜底吗？**：引入一个新中间件（如自建 Kafka 或独立向量库集群）后，凌晨故障谁来恢复？如果缺乏专人维护，优先选用托管服务或复用现有的 PostgreSQL/Redis。
+3. **契约清晰吗？**：组件之间是否通过标准协议（Parquet、REST/OpenAPI、Arrow、OpenTelemetry）解耦，替换其中一层会不会牵一发而动全身？
 
 ---
 

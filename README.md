@@ -2,7 +2,7 @@
 
 面向算法、机器学习与 AI 工程师的**现代生产工程手册**。
 
-覆盖从 Notebook 原型到生产系统的核心工程基础：软件工程规范、后端开发与高可用、现代大数据与湖仓、Linux/Docker/Kubernetes 部署、可观测性与 MLOps/LLMOps，以及工程协作实践。聚焦 2026 年主流生产实践，按主题拆分为独立短文，适合按需查阅或系统阅读。
+覆盖从 Notebook 原型到生产系统的核心工程基础：软件工程规范、后端开发与高可用、现代大数据与湖仓、Linux/Docker/Kubernetes 部署、可观测性与 MLOps/LLMOps，以及工程协作实践。聚焦现代主流生产实践，按主题拆分为独立短文，适合按需查阅或系统阅读。
 
 ```mermaid
 flowchart LR
@@ -19,7 +19,7 @@ flowchart LR
 
 ### 00. 总览与选型
 - [学习路线图](docs/00-overview/learning-path.md)
-- [2026 工程技术雷达](docs/00-overview/tech-radar-2026.md)
+- [现代工程技术雷达](docs/00-overview/tech-radar.md)
 
 ### 01. 软件工程基础
 - [项目目录规范与配置管理](docs/01-software-engineering/project-structure.md)
