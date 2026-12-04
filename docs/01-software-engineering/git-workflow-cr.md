@@ -1,6 +1,6 @@
 # Git 协作流、PR 规范与 Code Review 实战
 
-## 算法同学常见踩坑
+## 常见问题与误区
 
 1. **全员直推 `main` 分支**：改完直接 `git push origin main`，或者一次 Commit 叫 `"update"` / `"fix bug"` 并一口气改了 40 个文件、夹带几百 MB 的 `.ipynb` 输出和权重文件。
 2. **不敢用分支，出了问题靠手动复制文件夹备份**：目录里出现 `project_bak`、`project_0912`，一旦冲突就强行 `git push -f` 覆盖别人代码。

@@ -1,6 +1,6 @@
 # Python 环境管理与打包：`uv` / `pyproject.toml` / 锁文件
 
-## 算法同学常见踩坑
+## 常见问题与误区
 
 1. **只用裸 `pip` 或全局 `base` 环境**：所有项目装在同一个 Python 里，今天为了 A 项目升了 `transformers`，明天 B 项目直接崩掉。
 2. **用 `pip freeze > requirements.txt` 敷衍交差**：里面夹杂了本地 `.whl` 路径、Linux 专属系统包、或只列顶层包却不锁传递依赖（如 `numpy` / `pydantic` 小版本升级直接炸 API）。

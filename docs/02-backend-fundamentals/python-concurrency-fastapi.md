@@ -1,6 +1,6 @@
 # Python 并发模型（GIL / Async）与 FastAPI 生产避坑
 
-## 算法同学常见踩坑
+## 常见问题与误区
 
 1. **在 `async def` 里调用同步阻塞代码**：用 FastAPI 写了 `async def predict()`，结果里面直接调 `requests.get()`、`time.sleep()` 或同步 `torch` 模型前向推理，**瞬间把整个事件循环卡死**，QPS 直接跌到 1。
 2. **在每个接口或 Worker 内部重复加载模型**：或者在启动命令里随手写 `--workers 16`，结果 16 个进程各自加载一份 4GB 模型权重，直接把机器内存/显存打爆（OOM）。
