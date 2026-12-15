@@ -63,6 +63,7 @@ flowchart LR
 - [技术方案文档（RFC / Design Doc）写作指南](docs/06-engineering-mindset/rfc-design-doc.md)
 - [线上故障止血与无指责复盘（Postmortem）](docs/06-engineering-mindset/incident-postmortem.md)
 - [跨团队协作：与后端、数仓、Infra 的契约对齐](docs/06-engineering-mindset/cross-team-collab.md)
+- [研发流程全景：IPD、敏捷族谱、大厂实践与算法团队落地](docs/06-engineering-mindset/rd-process-models.md)
 
 ## 延伸参考
 
