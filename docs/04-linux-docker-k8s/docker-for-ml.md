@@ -102,6 +102,12 @@ services:
       - redis
 ```
 
+## 客户内网（离线）时怎么办
+
+没有外网时镜像靠 `docker save` / `docker load` 搬，依赖靠离线包，步骤和交付包清单见 [私有化部署与离线交付](../07-fde/private-deployment.md)。这里只强调一点：
+
+- 构建和搬运的镜像要固定 tag（`v1.3.0`），并在目标机 `docker images` 里确认 `Architecture` 和宿主机一致；`docker save` 出来的 tar 可以 `sha256sum` 校验。
+
 ---
 
 ## 自查
