@@ -1,16 +1,16 @@
 # 从 Notebook 到工程化项目目录规范
 
-## 常见问题与误区
+## 常见的三种状态
 
-1. **一锅炖的脚本和 Notebook**：数据清洗、特征拼接、模型训练、API 启动全写在一个 `train_v3_final_fixed.ipynb` 里，且依赖 Cell 的手动跳转执行顺序；三个月后原作者都跑不出相同结果。
-2. **满屏硬编码路径与密钥**：代码里到处出现 `/home/alice/data/raw.csv`、`http://10.0.x.x:8000` 甚至数据库密码，换台机器或推上 Git 就报错或泄露凭据。
-3. **训练逻辑与在线服务重复拷贝**：线下 `preprocess.py` 写一套逻辑，上线给后端时又复制粘贴改一遍 `app.py`，导致两边行为逐渐分叉。
+1. **一锅炖的脚本和 Notebook**：数据清洗、特征拼接、模型训练、API 启动全写在一个 `train_v3_final_fixed.ipynb` 里，并且要靠 Cell 的手动跳转顺序才能跑；三个月后原作者自己都跑不出相同结果。
+2. **满屏硬编码路径与密钥**：代码里到处出现 `/home/alice/data/raw.csv`、`http://10.0.x.x:8000` 甚至数据库密码，换台机器或推上 Git 就报错、泄露凭据。
+3. **训练逻辑与在线服务重复拷贝**：线下 `preprocess.py` 写一套逻辑，上线给后端时又复制粘贴改一遍 `app.py`，两边行为慢慢分叉。
 
 ---
 
-## 核心原理与心智模型
+## 关注点分离：做什么、用什么参数、怎么触发
 
-Jupyter Notebook 极适合**探索性数据分析（EDA）与交互式验证**，但不适合作为交付物。工程化改造的核心心智模型是 **“关注点分离（Separation of Concerns）”**：
+Jupyter Notebook 适合探索性数据分析（EDA）和交互式验证，但不适合当交付物。工程化改造的思路是关注点分离（Separation of Concerns）：
 
 ```mermaid
 flowchart LR
@@ -21,13 +21,13 @@ flowchart LR
     TESTS["tests/<br/>(自动化测试)"] --> SRC
 ```
 
-把“**做什么（算法/特征核心库 `src/`）**”、“**用什么参数做（`configs/` & `.env`）**”、“**怎么触发（`scripts/` 与 `serving/`）**”彻底拆开，线下训练和线上推理才能真正复用同一套代码。
+把“做什么（算法/特征核心库 `src/`）”、“用什么参数做（`configs/` 和 `.env`）”、“怎么触发（`scripts/` 与 `serving/`）”拆开，线下训练和线上推理才能复用同一套代码。
 
 ---
 
-## 生产最佳实践与示例
+## 目录结构、配置与门禁
 
-### 1. 推荐的标准项目目录结构
+### 目录结构
 
 ```text
 my-ml-service/
@@ -56,9 +56,9 @@ my-ml-service/
     └── test_api.py
 ```
 
-### 2. 配置分层与强类型校验（`pydantic-settings`）
+### 配置分层与强类型校验
 
-配置管理遵循优先级：**命令行/环境变量 > `.env` 本地文件 > YAML 默认配置**。绝不在代码里写死环境差异：
+配置优先级：命令行/环境变量 > `.env` 本地文件 > YAML 默认配置。不要在代码里写死环境差异：
 
 ```python
 # src/my_ml_service/settings.py
@@ -87,9 +87,9 @@ def get_settings() -> AppSettings:
     return AppSettings()
 ```
 
-### 3. 代码风格与结构自动化门禁（`ruff`）
+### 用 ruff 和 pre-commit 收掉低级问题
 
-在 `pyproject.toml` 里统一团队规范，无需记忆格式细节，提交前自动修好：
+在 `pyproject.toml` 里统一团队规范，不用记格式细节：
 
 ```toml
 [tool.ruff]
@@ -100,13 +100,13 @@ target-version = "py311"
 select = ["E", "F", "I", "UP", "B"]  # 语法错误、未用导入、导入排序、现代写法、常见Bug
 ```
 
-配合 `pre-commit`（`.pre-commit-config.yaml`），每次 `git commit` 前自动运行 `ruff` 和基础检查（大文件拦截、私钥扫描），把低级问题消灭在推送之前。
+配合 `pre-commit`（`.pre-commit-config.yaml`），每次 `git commit` 前自动跑 `ruff` 和基础检查（大文件拦截、私钥扫描），把低级问题挡在推送之前。
 
 ---
 
-## 避坑 Checklist
+## 自查
 
-- [ ] 项目是否采用 `src/` 布局并通过 `pyproject.toml` 安装为可编辑包（`uv sync`），彻底告别 `sys.path.append("../..")`？
-- [ ] 代码仓库中是否已清除所有绝对路径（如 `/Users/xxx/...`）以及真实密钥、Token？
-- [ ] 是否只保留 `.env.example` 在 Git 中，而把 `.env` 和大体积数据集/模型权重加入 `.gitignore`？
-- [ ] 离线预处理和在线服务调用的预处理逻辑是否来自同一个 `src/` 模块？
+- 项目是否采用 `src/` 布局并通过 `pyproject.toml` 安装为可编辑包（`uv sync`），不再需要 `sys.path.append("../..")`？
+- 仓库里是否已经清掉了绝对路径（如 `/Users/xxx/...`）和真实的密钥、Token？
+- 是否只把 `.env.example` 放进 Git，`.env` 和大体积数据集/模型权重都写进了 `.gitignore`？
+- 离线预处理和在线服务调用的预处理逻辑，是不是来自同一个 `src/` 模块？
