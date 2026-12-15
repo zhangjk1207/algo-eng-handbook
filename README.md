@@ -67,6 +67,11 @@ flowchart LR
 
 ### 07. FDE 交付方法
 - [FDE 方法论：模型占 10%，工程与数据占 90%](docs/07-fde/fde-methodology.md)
+- [FDE 工作流：一个交付从需求到验收要走哪几步](docs/07-fde/fde-workflow.md)
+- [把业务问题翻译成数据和口径](docs/07-fde/business-to-data.md)
+- [做一个能演示的 POC](docs/07-fde/poc-demo.md)
+- [私有化部署与离线交付](docs/07-fde/private-deployment.md)
+- [现场排障与客户运维交接](docs/07-fde/field-ops-handover.md)
 
 ## 延伸参考
 
