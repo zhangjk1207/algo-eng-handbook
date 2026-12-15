@@ -65,6 +65,9 @@ flowchart LR
 - [跨团队协作：与后端、数仓、Infra 的契约对齐](docs/06-engineering-mindset/cross-team-collab.md)
 - [研发流程全景：IPD、敏捷族谱、大厂实践与算法团队落地](docs/06-engineering-mindset/rd-process-models.md)
 
+### 07. FDE 交付方法
+- [FDE 方法论：模型占 10%，工程与数据占 90%](docs/07-fde/fde-methodology.md)
+
 ## 延伸参考
 
 - **路线图**：[kamranahmedse/developer-roadmap](https://github.com/kamranahmedse/developer-roadmap)（Backend / System Design / DevOps / Data / AI）
